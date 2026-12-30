@@ -1242,7 +1242,7 @@
     </svg>
   </div>
 
-  <!-- Optional New Year 2027 Countdown Overlay -->
+  <!-- New Year 2027 Countdown Overlay -->
   <div id="countdown-lock" class="hidden" role="dialog" aria-modal="true" aria-labelledby="countdown-title">
     <div class="countdown-card">
       <div class="section-kicker" style="color: var(--pink-deep);">Radio Rindu</div>
@@ -1602,7 +1602,7 @@
 
   <script>
     const CONFIG = {
-      enableCountdownLock: false,
+      enableCountdownLock: true,
       countdownTarget: "2027-01-01T00:00:00+07:00",
       frequency: "09.12",
       photos: [
@@ -1668,7 +1668,7 @@
         });
       }
 
-      // 1. Optional New Year 2027 Countdown Lock
+      // 1. New Year 2027 Countdown Lock
       const countdownLock = document.getElementById("countdown-lock");
       const params = new URLSearchParams(window.location.search);
       const isPreview = params.get("preview") === "1";
