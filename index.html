@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radio Rindu</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fff8f5;
+      --bg-blush: #fdf0f3;
+      --pink-soft: #f9dce5;
+      --pink-main: #e58aa6;
+      --pink-deep: #c45d7e;
+      --ink-body: #3e2c32;
+      --ink-dark: #2f262a;
+      --ink-muted: #765f67;
+      --gold-soft: #e6be7a;
+      --gold-dark: #b98e46;
+      --line-soft: #edd6dd;
+      --shadow-soft: 0 14px 34px rgba(62, 44, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink-body);
+      background:
+        radial-gradient(circle at 12% 10%, #fdf0f3 0%, transparent 40%),
+        radial-gradient(circle at 88% 35%, #f9efe5 0%, transparent 42%),
+        radial-gradient(circle at 18% 82%, #f9dce5 0%, transparent 38%),
+        var(--bg-cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Static Calm Botanical SVG Sprigs along Left & Right Edges */
+    .botanical-edge {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: clamp(48px, 11vw, 148px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 0;
+    }
+
+    .botanical-left {
+      left: 0;
+      align-items: flex-start;
+    }
+
+    .botanical-right {
+      right: 0;
+      align-items: flex-end;
+    }
+
+    .botanical-edge svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Centered Mobile-First App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: linear-gradient(180deg, rgba(255, 248, 245, 0.96) 0%, rgba(253, 240, 243, 0.94) 50%, rgba(255, 248, 245, 0.97) 100%);
+      box-shadow: 0 0 56px rgba(62, 44, 50, 0.08);
+      overflow-x: clip;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 20px 8px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      box-shadow: 0 4px 12px rgba(62, 44, 50, 0.05);
+    }
+
+    .topbar-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding: 44px 20px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8c6e77;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink-dark);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      color: var(--ink-muted);
+      margin: 8px 0 0;
+    }
+
+    .wavy-divider {
+      display: block;
+      width: 96px;
+      height: 12px;
+      margin: 10px auto 0;
+    }
+
+    /* Soft Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= HERO & VINTAGE RADIO ================= */
+    .hero-section {
+      padding: 20px 20px 44px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.05rem;
+      line-height: 1.18;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin: 10px 0 12px;
+    }
+
+    .hero-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.48rem;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      margin: 0 0 32px;
+      padding: 0 6px;
+    }
+
+    .radio-wrapper {
+      position: relative;
+      max-width: 332px;
+      margin: 0 auto;
+    }
+
+    .radio-handle {
+      width: 112px;
+      height: 22px;
+      margin: 0 auto -6px;
+      border: 5px solid var(--pink-deep);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .radio-antenna {
+      position: absolute;
+      top: -28px;
+      right: 36px;
+      width: 4px;
+      height: 62px;
+      background: linear-gradient(180deg, var(--gold-soft), var(--gold-dark));
+      border-radius: 999px;
+      transform-origin: bottom center;
+      transform: rotate(28deg);
+      z-index: 0;
+    }
+
+    .radio-antenna::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      box-shadow: 0 2px 6px rgba(185, 142, 70, 0.35);
+    }
+
+    .radio-body {
+      position: relative;
+      z-index: 2;
+      padding: 18px;
+      border-radius: 32px;
+      background: linear-gradient(160deg, #eca1b8 0%, #e58aa6 48%, #c45d7e 100%);
+      box-shadow:
+        0 20px 38px rgba(196, 93, 126, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45),
+        inset 0 -6px 14px rgba(95, 38, 57, 0.2);
+    }
+
+    .radio-screen {
+      background: linear-gradient(180deg, #fffdf9 0%, #faf0e8 100%);
+      border: 3px solid #ead3bc;
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 4px 12px rgba(62, 44, 50, 0.08);
+    }
+
+    .dial-track {
+      position: relative;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      margin-bottom: 16px;
+    }
+
+    .dial-tick {
+      width: 2px;
+      height: 6px;
+      background: #dcc7ce;
+      border-radius: 999px;
+    }
+
+    .dial-tick.major {
+      height: 11px;
+      background: #c4a3ae;
+    }
+
+    .dial-needle {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      left: 18%;
+      width: 3.5px;
+      border-radius: 999px;
+      background: var(--pink-deep);
+      transform: translateX(-50%);
+      transition: left 0.14s ease-out;
+      box-shadow: 0 2px 6px rgba(196, 93, 126, 0.45);
+    }
+
+    .dial-needle::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      transform: translateX(-50%);
+    }
+
+    .radio-freq-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-dark);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .radio-status-text {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .radio-grille {
+      height: 58px;
+      border-radius: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        #964660 0px,
+        #964660 4px,
+        #7f374f 4px,
+        #7f374f 8px
+      );
+      box-shadow: inset 0 4px 10px rgba(47, 38, 42, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 16px;
+      margin-bottom: 16px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      border-radius: 999px;
+      background: rgba(255, 240, 244, 0.88);
+      transform-origin: center;
+    }
+
+    .waveform-active .wave-bar {
+      animation: wavePulse 0.85s ease-in-out infinite;
+    }
+
+    .waveform-active .wave-bar:nth-child(2n) { animation-delay: 0.14s; }
+    .waveform-active .wave-bar:nth-child(3n) { animation-delay: 0.28s; }
+    .waveform-active .wave-bar:nth-child(4n) { animation-delay: 0.42s; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.5); }
+      50% { transform: scaleY(1.3); }
+    }
+
+    .radio-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .knob {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 30%, #fffdf9, #ebd7c0);
+      border: 3px solid var(--gold-dark);
+      box-shadow: 0 6px 14px rgba(47, 38, 42, 0.22);
+      position: relative;
+      transition: transform 0.2s linear;
+    }
+
+    .knob::after {
+      content: '';
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 3px;
+      height: 11px;
+      border-radius: 999px;
+      background: #8e3e56;
+      transform: translateX(-50%);
+    }
+
+    .tune-btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #eed093 0%, #e1b86d 100%);
+      color: #3d2810;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 13px 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(75, 49, 19, 0.22);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .tune-btn:active {
+      transform: scale(0.96);
+    }
+
+    .tune-btn:disabled {
+      opacity: 0.88;
+      cursor: wait;
+    }
+
+    .radio-confirm {
+      margin: 12px 0 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(127, 55, 79, 0.65);
+      color: #fff8f5;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .radio-feet {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 42px;
+      margin-top: -3px;
+    }
+
+    .radio-foot {
+      width: 48px;
+      height: 13px;
+      border-radius: 0 0 12px 12px;
+      background: #8f3d58;
+    }
+
+    /* ================= BAGIAN 01: POLAROID CAROUSEL ================= */
+    .carousel-section {
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .carousel-header {
+      padding: 0 20px;
+      margin-bottom: 12px;
+    }
+
+    .carousel-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 18px 0 22px;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .polaroid-slide {
+      flex: 0 0 78%;
+      padding: 0 8px;
+    }
+
+    .polaroid-card {
+      position: relative;
+      max-width: 300px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #f2e2e7;
+      padding: 12px 12px 24px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .polaroid-slide:not(.is-active) .polaroid-card {
+      transform: scale(0.92);
+      opacity: 0.65;
+    }
+
+    .tape-strip {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 78px;
+      height: 22px;
+      border-radius: 4px;
+      background: rgba(246, 206, 217, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 2px 6px rgba(62, 44, 50, 0.08);
+    }
+
+    .polaroid-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-blush);
+      position: relative;
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fce8ee 0%, #f9efe7 100%);
+      color: var(--pink-deep);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 12px;
+    }
+
+    .img-fallback .flower-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      opacity: 0.78;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      line-height: 1.35;
+      color: var(--ink-dark);
+      margin: 14px 4px 0;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line-soft);
+      background: #ffffff;
+      color: var(--pink-deep);
+      font-size: 1.4rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(62, 44, 50, 0.06);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .arrow-btn:active {
+      transform: scale(0.92);
+    }
+
+    .dots-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      border: none;
+      padding: 0;
+      border-radius: 999px;
+      background: #e5c6d0;
+      cursor: pointer;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .dot-btn.is-active {
+      width: 24px;
+      background: var(--pink-deep);
+    }
+
+    /* ================= BAGIAN 02: PERJALANAN KITA ================= */
+    .timeline-wrap {
+      position: relative;
+      margin-top: 32px;
+      text-align: left;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 22px;
+      top: 10px;
+      bottom: 10px;
+      border-left: 2px dashed #e6b3c3;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: relative;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .timeline-badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px dashed var(--pink-deep);
+      color: var(--pink-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(196, 93, 126, 0.12);
+      z-index: 1;
+    }
+
+    .timeline-content {
+      flex: 1;
+      padding-top: 2px;
+    }
+
+    .timeline-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8c6e77;
+      margin-bottom: 3px;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin: 0 0 6px;
+    }
+
+    .timeline-desc {
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      line-height: 1.35;
+      color: #5b484e;
+      margin: 0;
+    }
+
+    .timeline-photo-frame {
+      margin-top: 12px;
+      padding: 6px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      box-shadow: 0 8px 20px rgba(62, 44, 50, 0.06);
+    }
+
+    .timeline-photo-inner {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--bg-blush);
+    }
+
+    .timeline-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ================= BAGIAN 03: SPOTIFY ================= */
+    .music-card {
+      position: relative;
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      border-radius: 26px;
+      padding: 24px 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .onair-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff6f8;
+      border: 1px solid #f0dbe2;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin: 12px 0 16px;
+    }
+
+    .onair-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .onair-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2px solid #e3b2c1;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .onair-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--pink-deep);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .onair-dot.is-live {
+      background: #d83b68;
+      box-shadow: 0 0 0 5px rgba(216, 59, 104, 0.2);
+    }
+
+    .mini-waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 22px;
+    }
+
+    .mini-wave-bar {
+      width: 3.5px;
+      border-radius: 999px;
+      background: var(--pink-main);
+    }
+
+    .spotify-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #eee1e6;
+      margin-top: 12px;
+    }
+
+    /* ================= BAGIAN 04: VIDEO TICKET ================= */
+    .ticket-card {
+      position: relative;
+      margin-top: 32px;
+      border-radius: 26px;
+      padding: 40px 24px 32px;
+      border: 1px solid #edd0da;
+      background: repeating-linear-gradient(
+        90deg,
+        #f9dce5 0px,
+        #f9dce5 16px,
+        #fff6f8 16px,
+        #fff6f8 32px
+      );
+      box-shadow: 0 14px 30px rgba(196, 93, 126, 0.14);
+    }
+
+    .ticket-badge {
+      position: absolute;
+      top: -15px;
+      right: 18px;
+      background: var(--gold-soft);
+      color: #4a3012;
+      border: 1.5px dashed var(--gold-dark);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      transform: rotate(4deg);
+      box-shadow: 0 6px 14px rgba(74, 48, 18, 0.15);
+    }
+
+    .gold-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #eed093 0%, #e1b86d 100%);
+      color: #3d2810;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(74, 48, 18, 0.18);
+      transition: transform 0.15s ease;
+    }
+
+    .gold-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= BAGIAN 05: FLIP CARDS ================= */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 176px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(62, 44, 50, 0.06);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      border: 1.5px solid var(--line-soft);
+    }
+
+    /* ================= BAGIAN AKHIR: ENVELOPE & POEM ================= */
+    .envelope-box {
+      position: relative;
+      margin-top: 24px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #fffdf9 0%, #faece7 100%);
+      border: 1px solid #efdbe1;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      padding-bottom: 28px;
+    }
+
+    .envelope-flap {
+      width: 100%;
+      height: 126px;
+      background: linear-gradient(180deg, #f9dce5 0%, #f1c4d3 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.6s ease, opacity 0.6s ease, height 0.6s ease;
+    }
+
+    .envelope-box.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0.25;
+      height: 24px;
+    }
+
+    .seal-wrapper {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: -44px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .seal-ring {
+      position: absolute;
+      inset: 0;
+      width: 88px;
+      height: 88px;
+      transform: rotate(-90deg);
+      z-index: 1;
+    }
+
+    .seal-btn {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border: none;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 28%, #eb9ab3, #c45d7e);
+      color: #ffffff;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(196, 93, 126, 0.38);
+      transition: transform 0.15s ease;
+    }
+
+    .seal-wrapper.is-holding .seal-btn,
+    .seal-btn:active {
+      transform: scale(0.92);
+    }
+
+    .secret-letter {
+      margin-top: 22px;
+      padding: 24px 22px 6px;
+      border-top: 1px dashed #e6cfd6;
+      text-align: left;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e6dee1;
+    }
+
+    .letter-recipient {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.58rem;
+      font-weight: 600;
+      color: #2f262a;
+      margin: 0;
+      text-decoration: underline;
+      text-decoration-color: #c8bcc0;
+      text-underline-offset: 6px;
+    }
+
+    .poem-body {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.9;
+      text-align: left;
+      padding-left: 1.15rem;
+      color: #2f262a;
+    }
+
+    .poem-body p {
+      margin: 0 0 1.15rem;
+      text-indent: 1.15rem;
+    }
+
+    .poem-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ================= CLOSING FREQUENCY CARD ================= */
+    .closing-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      border-radius: 26px;
+      padding: 28px 20px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .closing-freq {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1;
+      margin: 12px 0 4px;
+    }
+
+    .calendar-box {
+      margin-top: 18px;
+      background: var(--bg-cream);
+      border: 1px solid var(--line-soft);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-head {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #8c6e77;
+      padding-bottom: 6px;
+    }
+
+    .cal-day {
+      font-size: 0.78rem;
+      padding: 6px 0;
+      color: var(--ink-body);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-day.is-highlight {
+      background: var(--pink-deep);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(196, 93, 126, 0.35);
+    }
+
+    /* ================= MODALS & OVERLAYS ================= */
+    #countdown-lock {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--pink-soft) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .countdown-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line-soft);
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 20px 0 16px;
+    }
+
+    .countdown-unit {
+      background: var(--bg-cream);
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 12px 4px;
+    }
+
+    .countdown-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .countdown-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    #video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(35, 24, 28, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .video-modal-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-cream);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .video-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: var(--pink-soft);
+      color: var(--ink-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .video-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a1215;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-fallback-note {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: #2b1f23;
+      color: #fdf0f3;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Static Calm Botanical SVG Sprigs - Left Edge -->
+  <div class="botanical-edge botanical-left" aria-hidden="true">
+    <svg viewBox="0 0 120 260" fill="none">
+      <path d="M-6 250 C 26 190, 42 122, 62 24" stroke="#b9c6b4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M24 185 C 48 176, 62 158, 70 144" stroke="#b9c6b4" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M36 128 C 60 118, 74 102, 82 88" stroke="#b9c6b4" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12 204 C -2 184, 8 164, 24 168 C 28 184, 22 198, 12 204 Z" fill="#d9e3d5"/>
+      <path d="M40 156 C 58 148, 66 130, 56 122 C 42 126, 36 142, 40 156 Z" fill="#d9e3d5"/>
+      <circle cx="62" cy="24" r="9" fill="#f2cbd6"/>
+      <circle cx="52" cy="30" r="7" fill="#f7dde4"/>
+      <circle cx="72" cy="30" r="7" fill="#f7dde4"/>
+      <circle cx="62" cy="34" r="4" fill="#e6c48c"/>
+      <circle cx="72" cy="142" r="6" fill="#f5d2dc"/>
+    </svg>
+    <svg viewBox="0 0 120 240" fill="none">
+      <path d="M-6 12 C 30 70, 50 135, 68 214" stroke="#b9c6b4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 72 C 46 80, 62 96, 70 110" stroke="#b9c6b4" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M16 98 C 2 114, 10 134, 24 130 C 30 116, 26 104, 16 98 Z" fill="#d9e3d5"/>
+      <path d="M46 116 C 62 124, 68 140, 58 148 C 46 144, 42 128, 46 116 Z" fill="#d9e3d5"/>
+      <circle cx="68" cy="214" r="8" fill="#f2cbd6"/>
+      <circle cx="59" cy="208" r="6" fill="#f7dde4"/>
+      <circle cx="76" cy="207" r="6" fill="#f7dde4"/>
+      <circle cx="68" cy="204" r="3.5" fill="#e6c48c"/>
+    </svg>
+  </div>
+
+  <!-- Static Calm Botanical SVG Sprigs - Right Edge -->
+  <div class="botanical-edge botanical-right" aria-hidden="true">
+    <svg viewBox="0 0 120 260" fill="none">
+      <path d="M126 244 C 92 184, 78 118, 56 26" stroke="#b9c6b4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M96 176 C 72 168, 56 152, 48 136" stroke="#b9c6b4" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M82 118 C 60 110, 46 94, 38 80" stroke="#b9c6b4" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M106 198 C 118 180, 110 160, 94 164 C 90 180, 96 192, 106 198 Z" fill="#d9e3d5"/>
+      <path d="M78 148 C 62 140, 54 122, 64 114 C 76 118, 82 134, 78 148 Z" fill="#d9e3d5"/>
+      <circle cx="56" cy="26" r="9" fill="#f2cbd6"/>
+      <circle cx="46" cy="32" r="7" fill="#f7dde4"/>
+      <circle cx="66" cy="32" r="7" fill="#f7dde4"/>
+      <circle cx="56" cy="36" r="4" fill="#e6c48c"/>
+      <circle cx="46" cy="134" r="6" fill="#f5d2dc"/>
+    </svg>
+    <svg viewBox="0 0 120 240" fill="none">
+      <path d="M126 16 C 90 74, 70 138, 52 216" stroke="#b9c6b4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M98 76 C 74 84, 58 100, 50 114" stroke="#b9c6b4" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M102 102 C 116 118, 108 136, 94 132 C 88 118, 92 108, 102 102 Z" fill="#d9e3d5"/>
+      <path d="M72 120 C 56 128, 50 144, 60 152 C 72 148, 76 132, 72 120 Z" fill="#d9e3d5"/>
+      <circle cx="52" cy="216" r="8" fill="#f2cbd6"/>
+      <circle cx="43" cy="210" r="6" fill="#f7dde4"/>
+      <circle cx="60" cy="209" r="6" fill="#f7dde4"/>
+      <circle cx="52" cy="206" r="3.5" fill="#e6c48c"/>
+    </svg>
+  </div>
+
+  <!-- Optional New Year 2027 Countdown Overlay -->
+  <div id="countdown-lock" class="hidden" role="dialog" aria-modal="true" aria-labelledby="countdown-title">
+    <div class="countdown-card">
+      <div class="section-kicker" style="color: var(--pink-deep);">Radio Rindu</div>
+      <h2 id="countdown-title" class="section-title" style="font-size: 1.55rem;">Sedikit Lagi Menuju 2027</h2>
+      <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 10px 0 0;">
+        Halaman ini akan terbuka otomatis tepat pada 1 Januari 2027 pukul 00:00 WIB.
+      </p>
+      <div class="countdown-grid">
+        <div class="countdown-unit">
+          <div id="cd-days" class="countdown-num">00</div>
+          <div class="countdown-label">Hari</div>
+        </div>
+        <div class="countdown-unit">
+          <div id="cd-hours" class="countdown-num">00</div>
+          <div class="countdown-label">Jam</div>
+        </div>
+        <div class="countdown-unit">
+          <div id="cd-mins" class="countdown-num">00</div>
+          <div class="countdown-label">Menit</div>
+        </div>
+        <div class="countdown-unit">
+          <div id="cd-secs" class="countdown-num">00</div>
+          <div class="countdown-label">Detik</div>
+        </div>
+      </div>
+      <div class="font-hand" style="font-size: 1.35rem; color: var(--ink-muted);">Tunggu sebentar ya, Resa 🤍</div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <main class="app-shell">
+
+    <!-- Top Header -->
+    <header class="topbar">
+      <span class="pill-badge">Radio Rindu</span>
+      <span class="topbar-date">09.12.2026</span>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <h1 class="hero-title">our favorite memories in 2026</h1>
+      <p class="hero-caption">ini isinya hal hal kecil yang udah kita lalui yaaa sayangkuuuu, resa mayasari 🤍</p>
+
+      <div class="radio-wrapper">
+        <div class="radio-handle"></div>
+        <div class="radio-antenna"></div>
+
+        <div class="radio-body">
+          <div class="radio-screen">
+            <div class="dial-track">
+              <span class="dial-tick major"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick major"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick major"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick major"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick"></span>
+              <span class="dial-tick major"></span>
+              <div id="dial-needle" class="dial-needle"></div>
+            </div>
+
+            <div id="radio-freq-display" class="radio-freq-display">--.--</div>
+            <div id="radio-status-text" class="radio-status-text">FREKUENSINYA MASIH RAHASIA</div>
+          </div>
+
+          <div id="radio-waveform" class="radio-grille" aria-hidden="true">
+            <span class="wave-bar" style="height: 14px;"></span>
+            <span class="wave-bar" style="height: 24px;"></span>
+            <span class="wave-bar" style="height: 18px;"></span>
+            <span class="wave-bar" style="height: 32px;"></span>
+            <span class="wave-bar" style="height: 20px;"></span>
+            <span class="wave-bar" style="height: 36px;"></span>
+            <span class="wave-bar" style="height: 24px;"></span>
+            <span class="wave-bar" style="height: 34px;"></span>
+            <span class="wave-bar" style="height: 20px;"></span>
+            <span class="wave-bar" style="height: 36px;"></span>
+            <span class="wave-bar" style="height: 26px;"></span>
+            <span class="wave-bar" style="height: 16px;"></span>
+            <span class="wave-bar" style="height: 28px;"></span>
+            <span class="wave-bar" style="height: 18px;"></span>
+            <span class="wave-bar" style="height: 12px;"></span>
+          </div>
+
+          <div class="radio-controls">
+            <div id="knob-left" class="knob" aria-hidden="true"></div>
+            <button id="tune-btn" type="button" class="tune-btn">Cari Frekuensi Kita 📻</button>
+            <div id="knob-right" class="knob" aria-hidden="true"></div>
+          </div>
+
+          <p id="radio-confirm" class="radio-confirm hidden">
+            Ketemu! Frekuensi kita terkunci di 09.12 — 09 Desember 2026 🤍
+          </p>
+        </div>
+
+        <div class="radio-feet" aria-hidden="true">
+          <div class="radio-foot"></div>
+          <div class="radio-foot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BAGIAN 01 — FOTO YANG PUNYA CERITA -->
+    <section id="bagian-01" class="carousel-section reveal">
+      <div class="carousel-header">
+        <div class="section-kicker">BAGIAN 01</div>
+        <h2 class="section-title">Foto yang Punya Cerita</h2>
+        <svg class="wavy-divider" viewBox="0 0 100 12" fill="none">
+          <path d="M2 8 Q 25 2, 50 7 T 98 6" stroke="#e58aa6" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <p class="section-subtitle">geser fotonya pelan-pelan</p>
+      </div>
+
+      <div id="carousel-viewport" class="carousel-viewport">
+        <div id="carousel-track" class="carousel-track"></div>
+      </div>
+
+      <div class="carousel-controls">
+        <button id="prev-slide" type="button" class="arrow-btn" aria-label="Foto sebelumnya">‹</button>
+        <div id="carousel-dots" class="dots-row"></div>
+        <button id="next-slide" type="button" class="arrow-btn" aria-label="Foto berikutnya">›</button>
+      </div>
+    </section>
+
+    <!-- 3. BAGIAN 02 — PERJALANAN KITA -->
+    <section id="bagian-02" class="section-block reveal">
+      <div class="section-kicker">BAGIAN 02</div>
+      <h2 class="section-title">Perjalanan Kita</h2>
+      <svg class="wavy-divider" viewBox="0 0 100 12" fill="none">
+        <path d="M2 8 Q 25 2, 50 7 T 98 6" stroke="#e58aa6" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="timeline-wrap">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <div id="timeline-list" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. BAGIAN 03 — LAGU YANG NGINGETIN AKU KE KITA -->
+    <section id="bagian-03" class="section-block reveal">
+      <div class="section-kicker">BAGIAN 03</div>
+      <h2 class="section-title">Lagu yang Ngingetin Aku ke Kita</h2>
+      <svg class="wavy-divider" viewBox="0 0 100 12" fill="none">
+        <path d="M2 8 Q 25 2, 50 7 T 98 6" stroke="#e58aa6" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="music-card">
+        <div class="tape-strip"></div>
+        <div class="section-kicker" style="color: #9e7e4f; margin-bottom: 2px;">♪ LAGU KITA</div>
+
+        <div class="onair-bar">
+          <div class="onair-left">
+            <button id="toggle-onair" type="button" class="onair-toggle" aria-label="Ubah status ON AIR">
+              <span id="onair-dot" class="onair-dot"></span>
+            </button>
+            <div style="text-align: left;">
+              <div id="onair-text" style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; color: #8c6e77;">OFF AIR</div>
+              <div style="font-size: 0.78rem; font-weight: 700; color: var(--ink-dark);">FM <span class="js-freq">09.12</span></div>
+            </div>
+          </div>
+
+          <div class="mini-waveform" aria-hidden="true">
+            <span class="mini-wave-bar" style="height: 8px;"></span>
+            <span class="mini-wave-bar" style="height: 16px;"></span>
+            <span class="mini-wave-bar" style="height: 12px;"></span>
+            <span class="mini-wave-bar" style="height: 20px;"></span>
+            <span class="mini-wave-bar" style="height: 10px;"></span>
+            <span class="mini-wave-bar" style="height: 16px;"></span>
+            <span class="mini-wave-bar" style="height: 8px;"></span>
+          </div>
+        </div>
+
+        <p class="font-hand" style="font-size: 1.32rem; color: var(--ink-muted); margin: 0 0 8px;">
+          Kalau kita punya suara, mungkin bunyinya seperti ini.
+        </p>
+
+        <div class="spotify-wrap">
+          <iframe
+            id="spotify-iframe"
+            src=""
+            width="100%"
+            height="152"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify Player Lagu Kita">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BAGIAN 04 — POTONGAN KECIL TENTANG KITA -->
+    <section id="bagian-04" class="section-block reveal">
+      <div class="section-kicker">BAGIAN 04</div>
+      <h2 class="section-title">Potongan Kecil Tentang Kita</h2>
+      <svg class="wavy-divider" viewBox="0 0 100 12" fill="none">
+        <path d="M2 8 Q 25 2, 50 7 T 98 6" stroke="#e58aa6" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="ticket-card">
+        <div class="ticket-badge">🎟️ TIKET BERDUA</div>
+        <p class="font-hand" style="font-size: 1.5rem; color: #5b3c46; margin: 0 0 22px; line-height: 1.3;">
+          Beberapa menit ke depan, biarin dunia nunggu dulu.
+        </p>
+        <button id="open-video-btn" type="button" class="gold-btn">🎬 Mulai Filmnya</button>
+      </div>
+    </section>
+
+    <!-- 6. BAGIAN 05 — HAL HAL KECIL DARIMU -->
+    <section id="bagian-05" class="section-block reveal">
+      <div class="section-kicker">BAGIAN 05</div>
+      <h2 class="section-title">Hal hal kecil darimu</h2>
+      <svg class="wavy-divider" viewBox="0 0 100 12" fill="none">
+        <path d="M2 8 Q 25 2, 50 7 T 98 6" stroke="#e58aa6" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <p class="section-subtitle">tap kartunya satu-satu</p>
+
+      <div id="flip-grid" class="flip-grid"></div>
+    </section>
+
+    <!-- 7. BAGIAN AKHIR — PUISI YANG KAMU NANTI.... -->
+    <section id="bagian-akhir" class="section-block reveal">
+      <div class="section-kicker">YANG TERAKHIR</div>
+      <h2 class="section-title">Puisi yang kamu nanti....</h2>
+      <p id="seal-status" style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8c6e77; margin: 10px 0 0;">
+        MASIH DIKUNCI • <span class="js-freq">09.12</span>
+      </p>
+
+      <div id="envelope-box" class="envelope-box">
+        <div class="envelope-flap"></div>
+
+        <div id="seal-wrapper" class="seal-wrapper">
+          <svg class="seal-ring" viewBox="0 0 88 88" aria-hidden="true">
+            <circle cx="44" cy="44" r="39" fill="none" stroke="#f0d5de" stroke-width="4" />
+            <circle id="seal-progress" cx="44" cy="44" r="39" fill="none" stroke="#c45d7e" stroke-width="4" stroke-linecap="round" stroke-dasharray="245.04" stroke-dashoffset="245.04" />
+          </svg>
+          <button id="seal-btn" type="button" class="seal-btn" aria-label="Tahan segelnya untuk membuka surat">♥</button>
+        </div>
+
+        <p id="seal-hint" class="font-hand" style="font-size: 1.38rem; color: var(--ink-muted); margin: 10px 0 0;">
+          Tahan segelnya
+        </p>
+
+        <div id="secret-letter" class="secret-letter hidden">
+          <div class="letter-header">
+            <h3 class="letter-recipient">Untukmu, Resa Mayasari</h3>
+            <div style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #7a6d71; margin-top: 8px;">
+              09 Desember 2026
+            </div>
+          </div>
+
+          <div id="poem-content" class="poem-body">
+            <p>Sejak letupan purba merangkai bintang di angkasa,<br/>debu kosmik pun menjelma bumi, biru nan sentosa.<br/>Dari jejak Adam dan Hawa hingga jutaan cerita,<br/>tak terhitung paras manis yang pernah memikat mata.<br/>Namun dari panjangnya waktu dan miliaran insan yang ada,<br/>di mataku, hanya dirimu satu-satunya indah yang nyata.</p>
+
+            <p>Pun aku selalu ingin,<br/>ingin mencintai seluruh warnamu,<br/>badaimu, riuhnya anginmu, pelangimu,<br/>t'lah kuabadikan semua itu dalam benakku.</p>
+
+            <p>Aku ingin mencintaimu<br/>lebih banyak dari debar,<br/>lebih besar dari sabar,<br/>lebih lama dari selamanya.</p>
+
+            <p>Ada yang sering kusyukuri<br/>ketika terbangun dari tidur:<br/>pertama, aku masih hidup;<br/>kedua, aku masih dicintaimu.</p>
+
+            <p>Dan jika suatu hari<br/>impianku pun tak dikenal lagi,<br/>dalam sajak-sajak kecil ini<br/>kau tak letih-letihnya kucari.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING FREQUENCY CARD -->
+    <section class="section-block reveal" style="padding-top: 8px; padding-bottom: 56px;">
+      <div class="closing-card">
+        <div class="tape-strip"></div>
+        <div class="section-kicker" style="margin-bottom: 10px;">KARTU FREKUENSI · RADIO RINDU</div>
+
+        <div class="dial-track" style="max-width: 240px; margin: 0 auto;">
+          <span class="dial-tick major"></span>
+          <span class="dial-tick"></span>
+          <span class="dial-tick"></span>
+          <span class="dial-tick major"></span>
+          <span class="dial-tick"></span>
+          <span class="dial-tick"></span>
+          <span class="dial-tick major"></span>
+          <span class="dial-tick"></span>
+          <span class="dial-tick"></span>
+          <span class="dial-tick major"></span>
+          <div class="dial-needle" style="left: 50%;"></div>
+        </div>
+
+        <div class="closing-freq js-freq">09.12</div>
+        <div class="section-kicker" style="margin-bottom: 12px;">TANGGAL SPESIAL KITA</div>
+
+        <div class="mini-waveform" aria-hidden="true" style="margin-bottom: 14px;">
+          <span class="mini-wave-bar" style="height: 8px;"></span>
+          <span class="mini-wave-bar" style="height: 14px;"></span>
+          <span class="mini-wave-bar" style="height: 20px;"></span>
+          <span class="mini-wave-bar" style="height: 12px;"></span>
+          <span class="mini-wave-bar" style="height: 22px;"></span>
+          <span class="mini-wave-bar" style="height: 16px;"></span>
+          <span class="mini-wave-bar" style="height: 10px;"></span>
+          <span class="mini-wave-bar" style="height: 18px;"></span>
+          <span class="mini-wave-bar" style="height: 8px;"></span>
+        </div>
+
+        <div class="font-hand" style="font-size: 2.15rem; font-weight: 700; color: var(--pink-deep); line-height: 1.1;">
+          Rido ♥ Resa
+        </div>
+        <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 4px;">
+          sefrekuensi sejak 9 Desember 2026
+        </div>
+
+        <!-- Mini Calendar: Desember 2026 (Monday-first: Dec 1 is Tuesday, Dec 9 highlighted) -->
+        <div class="calendar-box">
+          <div class="font-serif" style="font-style: italic; font-size: 1rem; font-weight: 600; color: var(--ink-dark); margin-bottom: 10px;">
+            Desember 2026
+          </div>
+          <div class="cal-grid">
+            <span class="cal-head">S</span>
+            <span class="cal-head">S</span>
+            <span class="cal-head">R</span>
+            <span class="cal-head">K</span>
+            <span class="cal-head">J</span>
+            <span class="cal-head">S</span>
+            <span class="cal-head">M</span>
+          </div>
+          <div id="calendar-days" class="cal-grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Video Modal (16:9 Landscape) -->
+  <div id="video-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="video-modal-card">
+      <div class="video-modal-head">
+        <span id="video-modal-title" class="font-serif" style="font-size: 1.1rem; font-weight: 600; color: var(--ink-dark);">
+          Potongan Kecil Tentang Kita
+        </span>
+        <button id="close-video-btn" type="button" class="video-close-btn" aria-label="Tutup video">✕</button>
+      </div>
+      <div class="video-stage">
+        <video id="couple-video" controls playsinline preload="metadata">
+          <source id="video-source" src="" type="video/mp4" />
+        </video>
+        <div id="video-fallback" class="video-fallback-note hidden">
+          <div style="font-size: 1.8rem; margin-bottom: 8px;">🎬</div>
+          <div>Video <strong>video-kita.mp4</strong> belum ditemukan.</div>
+          <div style="font-size: 0.78rem; opacity: 0.85; margin-top: 4px;">
+            Pastikan file <code>video-kita.mp4</code> diupload di folder yang sama dengan <code>index.html</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      enableCountdownLock: false,
+      countdownTarget: "2027-01-01T00:00:00+07:00",
+      frequency: "09.12",
+      photos: [
+        { src: "foto1.jpg", caption: "Tulis caption momen 1 di sini..." },
+        { src: "foto2.jpg", caption: "Tulis caption momen 2 di sini..." },
+        { src: "foto3.jpg", caption: "Tulis caption momen 3 di sini..." },
+        { src: "foto4.jpg", caption: "Tulis caption momen 4 di sini..." },
+        { src: "foto5.jpg", caption: "Tulis caption momen 5 di sini..." },
+        { src: "foto6.jpg", caption: "Tulis caption momen 6 di sini..." }
+      ],
+      timeline: [
+        { num: "01", label: "AWAL CERITA", title: "Pertama Kali Dekat", desc: "Tulis cerita awal kita di sini..." },
+        { num: "02", label: "MOMEN BERIKUTNYA", title: "Mulai Jadi Kita", desc: "Tulis momen berkesan kedua di sini..." },
+        { num: "03", label: "CERITA KETIGA", title: "Momen Spesial Kita", desc: "Tulis cerita ketiga di sini...", img: "jejak3.jpg" },
+        { num: "04", label: "CERITA KEEMPAT", title: "Tawa & Cerita 2026", desc: "Tulis cerita keempat di sini...", img: "jejak4.jpg" },
+        { num: "05", label: "SEKARANG", title: "Sampai Hari Ini", desc: "Tulis cerita kelima di sini...", img: "jejak5.jpg" }
+      ],
+      videoUrl: "video-kita.mp4",
+      spotifyEmbedUrl: "https://open.spotify.com/embed/track/0V3wPSX9ygBnCm8psDIegu?utm_source=generator"
+    };
+
+    const REASONS = [
+      { code: "ALASAN #01", bg: "#fce3ec", text: "Caramu mendengarkan cerita-cerita recehku dengan penuh perhatian." },
+      { code: "ALASAN #02", bg: "#fdf0c9", text: "Senyummu yang selalu berhasil menenangkan hariku yang berisik." },
+      { code: "ALASAN #03", bg: "#d9f3ea", text: "Ketulusanmu dalam hal-hal kecil yang sering kali tidak aku duga." },
+      { code: "ALASAN #04", bg: "#d9ecfb", text: "Jika kupetik mawar tiap kau terlintas, sepanjang hayat aku tinggal di taman bunga." }
+    ];
+
+    function attachImageFallback(imgEl, filename) {
+      imgEl.addEventListener("error", function () {
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        const fallback = document.createElement("div");
+        fallback.className = "img-fallback";
+        fallback.innerHTML = `<span class="flower-icon">✿</span><span>${filename}</span>`;
+        parent.replaceChild(fallback, imgEl);
+      }, { once: true });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      // Populate frequency text
+      document.querySelectorAll(".js-freq").forEach(function (el) {
+        el.textContent = CONFIG.frequency;
+      });
+
+      // Set Spotify & Video URLs
+      const spotifyIframe = document.getElementById("spotify-iframe");
+      if (spotifyIframe) spotifyIframe.src = CONFIG.spotifyEmbedUrl;
+
+      const videoSource = document.getElementById("video-source");
+      const coupleVideo = document.getElementById("couple-video");
+      const videoFallback = document.getElementById("video-fallback");
+      if (videoSource) videoSource.src = CONFIG.videoUrl;
+      if (coupleVideo) {
+        coupleVideo.load();
+        coupleVideo.addEventListener("error", function () {
+          if (videoFallback) videoFallback.classList.remove("hidden");
+        });
+      }
+      if (videoSource) {
+        videoSource.addEventListener("error", function () {
+          if (videoFallback) videoFallback.classList.remove("hidden");
+        });
+      }
+
+      // 1. Optional New Year 2027 Countdown Lock
+      const countdownLock = document.getElementById("countdown-lock");
+      const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("preview") === "1";
+
+      if (CONFIG.enableCountdownLock && !isPreview && countdownLock) {
+        const targetMs = new Date(CONFIG.countdownTarget).getTime();
+        const cdDays = document.getElementById("cd-days");
+        const cdHours = document.getElementById("cd-hours");
+        const cdMins = document.getElementById("cd-mins");
+        const cdSecs = document.getElementById("cd-secs");
+
+        function tickCountdown() {
+          const diff = targetMs - Date.now();
+          if (diff <= 0) {
+            countdownLock.classList.add("hidden");
+            return false;
+          }
+          countdownLock.classList.remove("hidden");
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff / 3600000) % 24);
+          const mins = Math.floor((diff / 60000) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+          if (cdDays) cdDays.textContent = String(days).padStart(2, "0");
+          if (cdHours) cdHours.textContent = String(hours).padStart(2, "0");
+          if (cdMins) cdMins.textContent = String(mins).padStart(2, "0");
+          if (cdSecs) cdSecs.textContent = String(secs).padStart(2, "0");
+          return true;
+        }
+
+        if (tickCountdown()) {
+          const timer = setInterval(function () {
+            if (!tickCountdown()) clearInterval(timer);
+          }, 1000);
+        }
+      }
+
+      // 2. Vintage Radio Tuning Animation (~3.5s)
+      const tuneBtn = document.getElementById("tune-btn");
+      const freqDisplay = document.getElementById("radio-freq-display");
+      const statusText = document.getElementById("radio-status-text");
+      const dialNeedle = document.getElementById("dial-needle");
+      const waveform = document.getElementById("radio-waveform");
+      const knobLeft = document.getElementById("knob-left");
+      const knobRight = document.getElementById("knob-right");
+      const radioConfirm = document.getElementById("radio-confirm");
+      let isTuning = false;
+
+      if (tuneBtn) {
+        tuneBtn.addEventListener("click", function () {
+          if (isTuning) return;
+          isTuning = true;
+          tuneBtn.disabled = true;
+          tuneBtn.textContent = "Mencari sinyal...";
+          if (statusText) statusText.textContent = "MEMINDAI FREKUENSI KITA...";
+          if (waveform) waveform.classList.add("waveform-active");
+          if (radioConfirm) radioConfirm.classList.add("hidden");
+
+          const duration = 3500;
+          const start = performance.now();
+          let frame = 0;
+
+          function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const swing = Math.sin(progress * Math.PI * 5.2) * (1 - progress) * 34;
+            if (dialNeedle) dialNeedle.style.left = Math.max(8, Math.min(92, 50 + swing)) + "%";
+            if (knobLeft) knobLeft.style.transform = `rotate(${progress * 260}deg)`;
+            if (knobRight) knobRight.style.transform = `rotate(${-progress * 180}deg)`;
+
+            frame++;
+            if (progress < 0.88 && frame % 3 === 0) {
+              const d1 = String(Math.floor(Math.random() * 31) + 1).padStart(2, "0");
+              const d2 = String(Math.floor(Math.random() * 12) + 1).padStart(2, "0");
+              if (freqDisplay) freqDisplay.textContent = `${d1}.${d2}`;
+            } else if (progress >= 0.88 && freqDisplay) {
+              freqDisplay.textContent = CONFIG.frequency;
+            }
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              if (dialNeedle) dialNeedle.style.left = "50%";
+              if (freqDisplay) freqDisplay.textContent = CONFIG.frequency;
+              if (statusText) statusText.textContent = "09 DESEMBER 2026 • TERSAMBUNG";
+              if (radioConfirm) radioConfirm.classList.remove("hidden");
+              tuneBtn.textContent = "Frekuensi Ditemukan 🤍";
+              tuneBtn.disabled = false;
+              isTuning = false;
+            }
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      // 3. Polaroid 6-Photo Carousel
+      const track = document.getElementById("carousel-track");
+      const dotsWrap = document.getElementById("carousel-dots");
+      const prevBtn = document.getElementById("prev-slide");
+      const nextBtn = document.getElementById("next-slide");
+      const viewport = document.getElementById("carousel-viewport");
+      let currentSlide = 0;
+
+      if (track && dotsWrap) {
+        CONFIG.photos.forEach(function (item, idx) {
+          const slide = document.createElement("div");
+          slide.className = "polaroid-slide" + (idx === 0 ? " is-active" : "");
+
+          const card = document.createElement("div");
+          card.className = "polaroid-card";
+
+          const tape = document.createElement("div");
+          tape.className = "tape-strip";
+
+          const wrap = document.createElement("div");
+          wrap.className = "polaroid-photo-wrap";
+
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.caption || `Foto ${idx + 1}`;
+          img.loading = "lazy";
+          attachImageFallback(img, item.src);
+          wrap.appendChild(img);
+
+          const cap = document.createElement("p");
+          cap.className = "polaroid-caption";
+          cap.textContent = item.caption;
+
+          card.appendChild(tape);
+          card.appendChild(wrap);
+          card.appendChild(cap);
+          slide.appendChild(card);
+          track.appendChild(slide);
+
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot-btn" + (idx === 0 ? " is-active" : "");
+          dot.setAttribute("aria-label", `Ke foto ${idx + 1}`);
+          dot.addEventListener("click", function () { goToSlide(idx); });
+          dotsWrap.appendChild(dot);
+        });
+      }
+
+      function goToSlide(index) {
+        const total = CONFIG.photos.length;
+        currentSlide = (index + total) % total;
+        if (track) {
+          track.style.transform = `translateX(calc(-${currentSlide * 78}% + 11%))`;
+          Array.from(track.children).forEach(function (el, i) {
+            el.classList.toggle("is-active", i === currentSlide);
+          });
+        }
+        if (dotsWrap) {
+          Array.from(dotsWrap.children).forEach(function (dot, i) {
+            dot.classList.toggle("is-active", i === currentSlide);
+          });
+        }
+      }
+
+      if (track) track.style.transform = "translateX(11%)";
+      if (prevBtn) prevBtn.addEventListener("click", function () { goToSlide(currentSlide - 1); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { goToSlide(currentSlide + 1); });
+
+      if (viewport) {
+        let touchStartX = 0;
+        viewport.addEventListener("touchstart", function (e) {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          const diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 40) {
+            goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+          }
+        }, { passive: true });
+      }
+
+      // 4. Timeline 5 Milestones (01-02 no image, 03-05 with image)
+      const timelineList = document.getElementById("timeline-list");
+      if (timelineList) {
+        CONFIG.timeline.forEach(function (step) {
+          const item = document.createElement("div");
+          item.className = "timeline-item";
+
+          const badge = document.createElement("div");
+          badge.className = "timeline-badge";
+          badge.textContent = step.num;
+
+          const content = document.createElement("div");
+          content.className = "timeline-content";
+
+          const label = document.createElement("div");
+          label.className = "timeline-label";
+          label.textContent = step.label;
+
+          const title = document.createElement("h3");
+          title.className = "timeline-title";
+          title.textContent = step.title;
+
+          const desc = document.createElement("p");
+          desc.className = "timeline-desc";
+          desc.textContent = step.desc;
+
+          content.appendChild(label);
+          content.appendChild(title);
+          content.appendChild(desc);
+
+          if (step.img) {
+            const frame = document.createElement("div");
+            frame.className = "timeline-photo-frame";
+            const inner = document.createElement("div");
+            inner.className = "timeline-photo-inner";
+            const img = document.createElement("img");
+            img.src = step.img;
+            img.alt = step.title;
+            img.loading = "lazy";
+            attachImageFallback(img, step.img);
+            inner.appendChild(img);
+            frame.appendChild(inner);
+            content.appendChild(frame);
+          }
+
+          item.appendChild(badge);
+          item.appendChild(content);
+          timelineList.appendChild(item);
+        });
+      }
+
+      // 5. Spotify ON AIR Toggle
+      const toggleOnAir = document.getElementById("toggle-onair");
+      const onAirText = document.getElementById("onair-text");
+      const onAirDot = document.getElementById("onair-dot");
+      let isLive = false;
+      if (toggleOnAir) {
+        toggleOnAir.addEventListener("click", function () {
+          isLive = !isLive;
+          if (onAirText) {
+            onAirText.textContent = isLive ? "ON AIR" : "OFF AIR";
+            onAirText.style.color = isLive ? "#c45d7e" : "#8c6e77";
+          }
+          if (onAirDot) onAirDot.classList.toggle("is-live", isLive);
+        });
+      }
+
+      // 6. Video Modal Controls
+      const openVideoBtn = document.getElementById("open-video-btn");
+      const closeVideoBtn = document.getElementById("close-video-btn");
+      const videoModal = document.getElementById("video-modal");
+
+      function closeModal() {
+        if (videoModal) videoModal.classList.add("hidden");
+        if (coupleVideo) {
+          coupleVideo.pause();
+          coupleVideo.currentTime = 0;
+        }
+      }
+
+      if (openVideoBtn && videoModal) {
+        openVideoBtn.addEventListener("click", function () {
+          videoModal.classList.remove("hidden");
+        });
+      }
+      if (closeVideoBtn) closeVideoBtn.addEventListener("click", closeModal);
+      if (videoModal) {
+        videoModal.addEventListener("click", function (e) {
+          if (e.target === videoModal) closeModal();
+        });
+      }
+
+      // 7. 2x2 Flip Cards
+      const flipGrid = document.getElementById("flip-grid");
+      if (flipGrid) {
+        REASONS.forEach(function (reason) {
+          const card = document.createElement("div");
+          card.className = "flip-card";
+          card.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-face" style="background: ${reason.bg}; border: 1px solid rgba(47, 38, 42, 0.06);">
+                <div style="color: #c45d7e; font-size: 1.3rem; margin-bottom: 6px;">♡</div>
+                <div style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; color: #5b484e; text-transform: uppercase;">${reason.code}</div>
+                <div class="font-hand" style="font-size: 1.25rem; color: #765f67; margin-top: 4px;">tap ✨</div>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="font-hand" style="font-size: 1.28rem; line-height: 1.32; color: #2f262a; margin: 0;">${reason.text}</p>
+              </div>
+            </div>
+          `;
+          card.addEventListener("click", function () {
+            card.classList.toggle("is-flipped");
+          });
+          flipGrid.appendChild(card);
+        });
+      }
+
+      // 8. Press-and-Hold Sealed Envelope (~1.8s)
+      const sealWrapper = document.getElementById("seal-wrapper");
+      const sealBtn = document.getElementById("seal-btn");
+      const sealProgress = document.getElementById("seal-progress");
+      const sealStatus = document.getElementById("seal-status");
+      const sealHint = document.getElementById("seal-hint");
+      const envelopeBox = document.getElementById("envelope-box");
+      const secretLetter = document.getElementById("secret-letter");
+
+      const CIRCUMFERENCE = 245.04;
+      const HOLD_MS = 1800;
+      let holdStart = 0;
+      let holdRaf = null;
+      let isOpen = false;
+
+      function startHold(e) {
+        if (isOpen) return;
+        e.preventDefault();
+        holdStart = performance.now();
+        if (sealWrapper) sealWrapper.classList.add("is-holding");
+        if (sealHint) sealHint.textContent = "Terus tahan sedikit lagi...";
+
+        function frame(now) {
+          const pct = Math.min((now - holdStart) / HOLD_MS, 1);
+          if (sealProgress) {
+            sealProgress.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+          }
+          if (pct < 1) {
+            holdRaf = requestAnimationFrame(frame);
+          } else {
+            isOpen = true;
+            if (sealWrapper) sealWrapper.classList.remove("is-holding");
+            if (envelopeBox) envelopeBox.classList.add("is-open");
+            if (secretLetter) secretLetter.classList.remove("hidden");
+            if (sealStatus) sealStatus.textContent = "TERBUKA • " + CONFIG.frequency;
+            if (sealHint) sealHint.textContent = "Selamat membaca 🤍";
+          }
+        }
+        holdRaf = requestAnimationFrame(frame);
+      }
+
+      function cancelHold() {
+        if (isOpen) return;
+        if (holdRaf) cancelAnimationFrame(holdRaf);
+        if (sealWrapper) sealWrapper.classList.remove("is-holding");
+        if (sealProgress) sealProgress.style.strokeDashoffset = String(CIRCUMFERENCE);
+        if (sealHint) sealHint.textContent = "Tahan segelnya";
+      }
+
+      if (sealBtn) {
+        sealBtn.addEventListener("mousedown", startHold);
+        sealBtn.addEventListener("touchstart", startHold, { passive: false });
+        sealBtn.addEventListener("mouseleave", cancelHold);
+      }
+      window.addEventListener("mouseup", cancelHold);
+      window.addEventListener("touchend", cancelHold);
+
+      // 9. Accurate Mini Calendar for Desember 2026 (Dec 1, 2026 = Tuesday)
+      const calDays = document.getElementById("calendar-days");
+      if (calDays) {
+        const leadingBlanks = 1; // Monday-first grid: Tuesday is index 1
+        for (let i = 0; i < leadingBlanks; i++) {
+          const blank = document.createElement("span");
+          blank.className = "cal-day";
+          calDays.appendChild(blank);
+        }
+        for (let day = 1; day <= 31; day++) {
+          const cell = document.createElement("span");
+          cell.className = "cal-day" + (day === 9 ? " is-highlight" : "");
+          cell.textContent = String(day);
+          calDays.appendChild(cell);
+        }
+      }
+
+      // 10. Scroll Reveal Animation
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    });
+  </script>
+</body>
+</html>
